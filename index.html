@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Circuit Analysis I</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:#f1f5f9;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{padding:15px 0 25px}
+header small{color:#818cf8}
+h1{font-size:27px;margin-bottom:8px}
+p{color:#9ca3af;line-height:1.6}
+.card{
+ background:#151d30;border:1px solid #29344d;
+ padding:20px;border-radius:17px;margin:16px 0;
+}
+h2{font-size:19px}
+button{
+ background:#6366f1;color:white;border:0;
+ padding:13px 18px;border-radius:10px;
+ font-size:15px;cursor:pointer;
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ background:#0b1220;color:white;
+ border:1px solid #374151;border-radius:9px;
+ font-size:16px;
+}
+.topic{display:flex;justify-content:space-between;align-items:center}
+.result{color:#a5b4fc;font-size:20px;font-weight:bold}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#151d30;display:flex;
+ justify-content:space-around;padding:15px 5px;
+ border-top:1px solid #29344d;
+}
+nav button{background:transparent;padding:8px;color:#cbd5e1}
+main{padding-bottom:85px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<small>ENGINEERING LEARNING APP</small>
+<h1>⚡ Circuit Analysis I</h1>
+<p>Learn • Practice • Understand</p>
+</header>
+
+<main>
+<section id="home">
+<div class="card">
+<small>YOUR LEARNING SPACE</small>
+<h2>Welcome to Circuit Analysis</h2>
+<p>Start learning electrical circuit fundamentals.</p>
+<button onclick="show('chapters')">Start Learning →</button>
+</div>
+
+<h2>Learning Modules</h2>
+<div class="card topic">
+<div><h2>📚 Chapters</h2><p>Study lessons and topics</p></div>
+<button onclick="show('chapters')">Open</button>
+</div>
+<div class="card topic">
+<div><h2>🧮 Calculator</h2><p>Ohm's Law calculator</p></div>
+<button onclick="show('calculator')">Open</button>
+</div>
+<div class="card topic">
+<div><h2>📖 About</h2><p>About this application</p></div>
+<button onclick="show('about')">Open</button>
+</div>
+</section>
+
+<section id="chapters" class="hidden">
+<h2>📚 Learning Chapters</h2>
+<div class="card"><h2>Chapter 1</h2><p>Basic Electrical Concepts</p></div>
+<div class="card"><h2>Chapter 2</h2><p>Voltage, Current and Resistance</p></div>
+<div class="card"><h2>Chapter 3</h2><p>Ohm's Law</p></div>
+<div class="card"><h2>Chapter 4</h2><p>Series and Parallel Circuits</p></div>
+<div class="card"><h2>Chapter 5</h2><p>Kirchhoff's Laws</p></div>
+<div class="card"><h2>Chapter 6</h2><p>Circuit Analysis Methods</p></div>
+<p>Chapter contents will be expanded using your textbook.</p>
+</section>
+
+<section id="calculator" class="hidden">
+<h2>🧮 Ohm's Law Calculator</h2>
+<div class="card">
+<p>Voltage (V)</p>
+<input id="voltage" type="number" placeholder="Enter voltage">
+<p>Resistance (Ω)</p>
+<input id="resistance" type="number" placeholder="Enter resistance">
+<button onclick="calculate()">Calculate Current</button>
+<h2>Result</h2>
+<div id="result" class="result">I = V / R</div>
+</div>
+</section>
+
+<section id="about" class="hidden">
+<div class="card">
+<h2>About Circuit Analysis I</h2>
+<p>A learning application for electrical engineering students.</p>
+<p>Version 1.0</p>
+<p>Designed with Modern Dark UI.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">⌂ Home</button>
+<button onclick="show('chapters')">📚 Chapters</button>
+<button onclick="show('calculator')">🧮 Calculator</button>
+</nav>
+
+<script>
+function show(page){
+ document.querySelectorAll('main section').forEach(s=>{
+  s.classList.add('hidden');
+ });
+ document.getElementById(page).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function calculate(){
+ let v=Number(document.getElementById('voltage').value);
+ let r=Number(document.getElementById('resistance').value);
+ let result=document.getElementById('result');
+ if(!document.getElementById('voltage').value ||
+ !document.getElementById('resistance').value ||
+ r<=0){
+  result.textContent='Enter valid values';
+  return;
+ }
+ result.textContent='Current = '+(v/r).toFixed(3)+' A';
+}
+</script>
+</body>
+</html>
